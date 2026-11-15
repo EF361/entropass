@@ -276,3 +276,14 @@ test("Each selected character set appears at least once", () => {
     }
   }
 });
+
+test("Passphrase symbol can land on every word, including the first", () => {
+  const seen = new Set<number>();
+  for (let i = 0; i < 400; i++) {
+    const words = generatePassphrase({ wordCount: 4, separator: "-", includeSymbols: true }).split("-");
+    words.forEach((w, idx) => {
+      if (/[!@#$%^&*?]$/.test(w)) seen.add(idx);
+    });
+  }
+  assert.deepStrictEqual([...seen].sort(), [0, 1, 2, 3]);
+});

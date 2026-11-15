@@ -290,7 +290,7 @@ export function OptionsPanel({
             <div className="flex items-center justify-between">
               <div>
                 <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Word Count</div>
-                <div className="text-xs text-zinc-500 dark:text-zinc-400">4+ words for high security</div>
+                <div className="text-xs text-zinc-500 dark:text-zinc-400">Each extra word adds about 9 bits</div>
               </div>
               <div className="flex items-center gap-1.5 bg-white dark:bg-zinc-800 px-2.5 py-1 rounded-xl border border-zinc-200 dark:border-zinc-700 shadow-sm">
                 <button

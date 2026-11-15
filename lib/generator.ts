@@ -174,8 +174,8 @@ export function generatePassphrase(
     const symbolPool = getPassphraseSymbolPool(excludeAmbiguous);
     if (symbolPool.length > 0) {
       const sym = symbolPool[getSecureRandomInt(symbolPool.length)];
-      // Choose an index different from target index if possible
-      const symTargetIdx = words.length > 1 ? (getSecureRandomInt(words.length - 1) + 1) % words.length : 0;
+      // Any word can receive the symbol, matching the log2(words) used in calculateEntropy
+      const symTargetIdx = getSecureRandomInt(words.length);
       words[symTargetIdx] = `${words[symTargetIdx]}${sym}`;
     }
   }

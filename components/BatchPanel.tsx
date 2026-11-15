@@ -10,17 +10,21 @@ interface BatchPanelProps {
 }
 
 export function BatchPanel({ options, onCopy }: BatchPanelProps) {
-  const [passwords, setPasswords] = useState<string[]>([]);
+  const [batch, setBatch] = useState<{ settings: string; passwords: string[] }>({ settings: "", passwords: [] });
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [allCopied, setAllCopied] = useState(false);
   const BATCH_COUNT = 5;
 
+  // A batch made with older settings is hidden, so Copy all and Export never use stale results.
+  const settingsKey = JSON.stringify(options);
+  const passwords = batch.settings === settingsKey ? batch.passwords : [];
+
   const handleGenerate = () => {
-    const batch: string[] = [];
+    const generated: string[] = [];
     for (let i = 0; i < BATCH_COUNT; i++) {
-      batch.push(generatePassword(options));
+      generated.push(generatePassword(options));
     }
-    setPasswords(batch);
+    setBatch({ settings: settingsKey, passwords: generated });
     setAllCopied(false);
   };
 
