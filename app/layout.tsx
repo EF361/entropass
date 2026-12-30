@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "A password generator that tells you the truth about strength. Strength is calculated from how the password was generated, not how it looks.",
   keywords: ["EntroPass", "password generator", "passphrase", "entropy", "security", "cryptography"],
-  authors: [{ name: "Alicia Goh" }],
+  authors: [{ name: "Jiro" }],
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
